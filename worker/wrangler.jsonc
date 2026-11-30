@@ -1,0 +1,16 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "ss-travel-planner-search",
+  "main": "search.js",
+  "compatibility_date": "2026-11-29",
+  "vars": {
+    "SEARCH_ENABLED": "true",
+    "GEOCODER_URL": "https://nominatim.openstreetmap.org/search",
+    "ALLOWED_ORIGIN": "https://your-existing-site.example",
+    "APP_URL": "https://your-existing-site.example"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "PLACE_SEARCH", "class_name": "PlaceSearch" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PlaceSearch"] }]
+}
